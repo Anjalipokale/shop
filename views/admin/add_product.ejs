@@ -1,0 +1,131 @@
+<%- include("Navbar.ejs") %>
+
+<form action="/admin/save_product" method="post" enctype="multipart/form-data">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h1 class="fw-bold">Add Product</h1>
+            </div>
+        </div>
+
+        <div class="row bg-white">
+            <div class="col-md-8">
+ <div class="row bg-white p-2 mt-3 rounded">
+
+            <!-- Category -->
+            <div class="col-md-44 fw-bold">
+                Category <b class="text-danger">*</b>
+                <input class="form-control" type="text" name="category" required>
+            </div>
+
+            <!-- Product Name -->
+            <div class="col-md-4 fw-bold">
+                Name <b class="text-danger">*</b>
+                <input class="form-control" type="text" name="product_name" required>
+            </div>
+
+            <!-- Color -->
+            <div class="col-md-4 fw-bold">
+                Color <b class="text-danger">*</b>
+                <input class="form-control" type="text" name="color" required>
+            </div>
+
+            <!-- Product Label -->
+            <div class="col-md-4 fw-bold">
+                Product Label <b class="text-danger">*</b>
+                <select class="form-control" name="product_label" required>
+                    <option value="">-- Select label --</option>
+                    <option value="Featured">Featured</option>
+                    <option value="Best Selling">Best Selling</option>
+                    <option value="Flash Sales">Flash Sales</option>
+                </select>
+            </div>
+
+            <!-- Company -->
+            <div class="col-md-4 fw-bold">
+                Product Company <b class="text-danger">*</b>
+                <input class="form-control" type="text" name="product_company" required>
+            </div>
+
+            <!-- Images -->
+            <div class="col-md-4 fw-bold">
+                Upload Image <b class="text-danger">*</b>
+                <input class="form-control" type="file" name="product_image" required>
+            </div>
+
+            <div class="col-md-4 fw-bold">
+                Upload Image2 <b class="text-danger">*</b>
+                <input class="form-control" type="file" name="product_image1" required>
+            </div>
+
+            <div class="col-md-4 fw-bold">
+                Upload Image3
+                <input class="form-control" type="file" name="product_image2">
+            </div>
+
+            <div class="col-md-4 fw-bold">
+                Upload Image4
+                <input class="form-control" type="file" name="product_image3">
+            </div>
+
+    
+
+          
+
+        </div>
+            </div>
+
+
+
+            <div class="col-md-4 bg-white p-2">
+<div class="row">
+    <div class="col-md-12">
+        <h3 class="fw-bold">Add Price</h3>
+    </div>
+</div>
+
+
+<% var size =['S','M','L','XL','XXL'];%>
+<div class="row">
+    <div class="col-md-12 text-center">
+        <table class="table table-bordered ">
+            <tr>
+                <th>Size</th>
+                <th>Price</th>
+                <th>Duplicate Price</th>
+
+            </tr>
+        <% size.map(function(item,i){%>
+<tr>
+    <td class="fw-bold"><%=item%></td>
+    <td><input class="form-control" type="text" name="product_price"></td>
+    <td><input class="form-control" type="text" name="product_Duplicate_price"></td>
+    
+</tr>
+       <% })%>
+        </table>
+    </div>
+</div>
+
+            </div>
+
+             <!-- Product Details -->
+            <div class="col-md-12 mt-2 fw-bold">
+                Product Details <b class="text-danger">*</b>
+                <textarea class="form-control" name="product_details" rows="3" required></textarea>
+            </div>
+              <!-- Button -->
+            <div class="col-md-12 text-center mt-3 ">
+                <button class="btn btn-primary">Save Product</button>
+            </div>
+        </div>
+
+
+       
+    </div>
+</form>
+
+
+
+<%- include("Footer.ejs") %>

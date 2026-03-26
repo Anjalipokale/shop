@@ -1,0 +1,25 @@
+<%- include("Navbar.ejs") %>
+    <form action="/admin/update_category" method="post" enctype="multipart/form-data">
+        <div class="container">
+            <div class="row bg-white p-2 rounded">
+                <div class="col-md-12">
+                    <h1 class="fw-bold">Update Category</h1>
+                </div>
+            </div>
+            <div class="row rounded p-2 mt-3">
+                <div class="col-md-10 fw-bold">
+                    Enter Category
+            <input class="form-control" type="hidden" name="category_id" value="<%-category.category_id%>">
+
+                    <input class="form-control" type="text" name="category_name" value="<%-category.category_name%>">
+                </div>
+
+                <div class="col-md-2 text-center">
+                    <button class="btn btn-primary mt-4">Update Category</button>
+                </div>
+
+            </div>
+        </div>
+    </form>
+
+    <%- include("Footer.ejs") %>

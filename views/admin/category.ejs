@@ -1,0 +1,62 @@
+<%- include("Navbar.ejs") %>
+<style>
+    
+</style>
+    <form action="/admin/save_category" method="post" enctype="multipart/form-data">
+        <div class="container">
+            <div class="row bg-white p-2 rounded">
+                <div class="col-md-12">
+                    <h1 class="fw-bold">Add Category</h1>
+                </div>
+            </div>
+            <div class="row rounded p-2 mt-3">
+                <div class="col-md-10 fw-bold">
+                    Enter Category
+                    <input class="form-control" type="text" name="category_name">
+                </div>
+
+                <div class="col-md-2 text-center">
+                    <button class="btn btn-primary mt-4">Save Category</button>
+                </div>
+
+            </div>
+        </div>
+    </form>
+
+
+    <div class="container ">
+
+        <div class="row p-2 bg-white mt-5 ">
+            <div class="col-md-12">
+                <h2 class="fw-bold">Category List</h2>
+            </div>
+        </div>
+
+        <div class="row mt-2 bg-white p-2 text-center ">
+            <div class="col-md-12 ">
+              
+<table class="table table-bordered ">
+    <tr>
+        <th>Sr.No</th>
+        <th>Name</th>
+        <th>Action</th>
+    </tr>
+
+    <% for(var i=0; i<category.length; i++){ %>
+    <tr >
+        <td class="text-center"><%= i+1 %></td>
+        <td class="text-center"><%= category[i].category_name %></td>
+        <td class="text-center">
+                         <a href="/admin/delete_category/<%=category[i].category_id%>"><button class="btn btn-danger"><i class="fa-solid fa-trash "></i></button></a>
+
+          <a href="/admin/edit_category/<%-category[i].category_id%>"><button class="btn btn-warning"><i class="fa-solid fa-pen-to-square"></i></button></a>
+        </td>
+    </tr>
+    <% } %>
+
+</table>
+
+            </div>
+        </div>
+    </div>
+    <%- include("Footer.ejs") %>

@@ -1,0 +1,92 @@
+<%- include("Navbar") %>
+
+<form action="/admin/save_banner" method="post" enctype="multipart/form-data">
+<div class="container mt-3">
+
+    <div class="row bg-white p-3 rounded mb-3">
+        <div class="col-md-12">
+            <h1 class="fw-bolder">Add Banner</h1>
+        </div>
+    </div>
+
+    <div class="row bg-white p-3 rounded">
+
+        <div class="col-md-4 mb-3 fw-bold">
+            Title
+            <input class="form-control" type="text" name="banner_title" required>
+        </div>
+
+        <div class="col-md-8 mb-3 fw-bold">
+            Details
+            <input class="form-control" type="text" name="banner_details" required>
+        </div>
+
+        <div class="col-md-4 mb-3 fw-bold">
+            Button Text
+            <input class="form-control" type="text" name="banner_text" required>
+        </div>
+
+        <div class="col-md-4 mb-3 fw-bold">
+            Button URL
+            <input class="form-control" type="text" name="banner_url" required>
+        </div>
+
+        <div class="col-md-4 mb-3 fw-bold">
+            Banner Image
+            <input class="form-control" type="file" name="banner_image" accept="image/*" required>
+        </div>
+
+        <div class="col-md-12 text-center mt-3">
+            <button type="submit" class="btn btn-primary">Add Banner</button>
+        </div>
+
+    </div>
+</div>
+</form>
+
+<div class="container">
+  
+        <div class="row p-2 bg-white">
+            <div class="col-md-12">
+                <h1 class="fw-bold">Banner List</h1>
+            </div>
+        </div>
+
+  <div class="row mt-2 bg-white p-2">
+        <div class="col-md-12">
+<table class="table table-bordered">
+    <tr>
+        <th>Action</th>
+        <th>Sr.No</th>
+        <th>Title</th>
+        <th>Details</th>
+        <th>Btn Text</th>
+        <th>Btn Url</th>
+        <th>Image</th>
+    </tr>
+    <% for(var i =0; i<banner.length; i++){%>
+
+        <tr>
+            <td>
+                <a href="/admin/delete/<%=banner[i].banner_id%>"><button class="btn btn-danger"><i class="fa-solid fa-trash "></i></button></a>
+                <a href="/admin/edit/<%=banner[i].banner_id%>"><button class="btn btn-primary mt-1"><i class="fa-solid fa-pen-to-square"></i></button></a>
+
+            </td>
+            <td><%=i+1%></td>
+            <td><%= banner[i].banner_title%></td>
+            <td><%= banner[i].banner_details%></td>
+            <td><%= banner[i].button_text%></td>
+            <td><a href="<%=banner[i].button_url%>">Click</a></td>
+            <td>
+                <img style="width: 100px; height: 100px;" src="/upload/<%-banner[i].banner_image%>">
+            </td>
+
+
+        </tr>
+    <%}%>
+</table>
+       
+        </div>
+    </div>
+</div>
+<%- include("Footer") %>

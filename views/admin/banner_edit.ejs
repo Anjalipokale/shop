@@ -1,55 +1,51 @@
 <%- include ("Navbar")%>
-<form action="/admin/update_banner" method="post" enctype="multipart/form-data">
-<div class="container mt-3">
+    <form action="/admin/update_banner" method="post" enctype="multipart/form-data">
+        <div class="container mt-3">
 
-    <div class="row bg-white p-3 rounded mb-3">
-        <div class="col-md-12">
-            <h1 class="fw-bolder">Update Banner</h1>
+            <div class="row bg-white p-3 rounded mb-3">
+                <div class="col-md-12">
+                    <h1 class="fw-bolder">Update Banner</h1>
+                </div>
+            </div>
+
+            <div class="row bg-white p-3 rounded">
+
+                <div class="col-md-4 mb-3 fw-bold">
+                    Title
+                    <input class="form-control" type="hidden" name="banner_id" value="<%-info.banner_id%>">
+
+                    <input class="form-control" type="text" name="banner_title" required value="<%-info.banner_title%>">
+                </div>
+
+                <div class="col-md-8 mb-3 fw-bold">
+                    Details
+                    <input class="form-control" type="text" name="banner_details" required
+                        value="<%-info.banner_details%>">
+                </div>
+
+                <div class="col-md-4 mb-3 fw-bold">
+                    Button Text
+                    <input class="form-control" type="text" name="button_text" required value="<%-info.button_text%>">
+                </div>
+
+                <div class="col-md-4 mb-3 fw-bold">
+                    Button URL
+                    <input class="form-control" type="text" name="button_url" required value="<%-info.button_url%>">
+                </div>
+                <div class="col-md-1">
+                    <img style="width: 100px;height: 100px;" src="/upload/<%-info.banner_image%>">
+                </div>
+                <div class="col-md-3 mb-3 fw-bold">
+                    Banner Image
+                    <input class="form-control" type="file" name="banner_image" accept="image/*">
+                </div>
+
+                <div class="col-md-12 text-center mt-3">
+                    <button type="submit" class="btn btn-primary">Update Banner</button>
+                </div>
+
+            </div>
         </div>
-    </div>
+    </form>
 
-    <div class="row bg-white p-3 rounded">
-
-        <div class="col-md-4 mb-3 fw-bold">
-            Title
-            <input class="form-control" type="hidden" name="banner_id" value="<%-info.banner_id%>">
-
-            <input class="form-control" type="text" name="banner_title" required
-            value="<%-info.banner_title%>">
-        </div>
-
-        <div class="col-md-8 mb-3 fw-bold">
-            Details
-            <input class="form-control" type="text" name="banner_details" required
-            value="<%-info.banner_details%>">
-        </div>
-
-        <div class="col-md-4 mb-3 fw-bold">
-            Button Text
-            <input class="form-control" type="text" name="button_text" required
-            value="<%-info.button_text%>">
-        </div>
-
-        <div class="col-md-4 mb-3 fw-bold">
-            Button URL
-            <input class="form-control" type="text" name="button_url" required
-             value="<%-info.button_url%>">
-        </div>
-        <div class="col-md-1">
-            <img style="width: 100px;height: 100px;" src="/upload/<%-info.banner_image%>">
-</div>
-        <div class="col-md-3 mb-3 fw-bold">
-            Banner Image
-            <input class="form-control" type="file" name="banner_image" accept="image/*"
-            >
-        </div>
-
-        <div class="col-md-12 text-center mt-3">
-            <button type="submit" class="btn btn-primary">Update Banner</button>
-        </div>
-
-    </div>
-</div>
-</form>
-
-<%- include ("Footer")%>
+    <%- include ("Footer")%>

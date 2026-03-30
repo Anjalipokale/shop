@@ -1,0 +1,94 @@
+<%- include("Navbar.ejs") %>
+
+<div class="container mt-4">
+
+    <!-- Title -->
+    <div class="row bg-white p-3 rounded shadow-sm mb-3">
+        <div class="col-md-12">
+            <h1 class="fw-bold mb-0">Product Info</h1>
+        </div>
+    </div>
+
+    <!-- Basic Info -->
+    <div class="row bg-white p-3 rounded shadow-sm mb-3">
+        <div class="col-md-3">
+            <b>Product Name</b>
+            <p><%= product_info.product_name %></p>
+        </div>
+
+        <div class="col-md-3">
+            <b>Product Color</b>
+            <p><%= product_info.product_Color %></p>
+        </div>
+
+        <div class="col-md-3">
+            <b>Product Tag</b>
+            <p><%= product_info.product_tag %></p>
+        </div>
+
+        <div class="col-md-3">
+            <b>Product Company</b>
+            <p><%= product_info.product_company %></p>
+        </div>
+    </div>
+
+    <!-- Price Section -->
+    <div class="row bg-white p-3 rounded shadow-sm mb-3">
+        <h5 class="fw-bold mb-3">Price Details</h5>
+
+        <% price.map(function(val, i) { %>
+            <div class="col-md-2 mb-3">
+                <div class="border p-2 rounded text-center">
+                    <b>Size</b>
+                    <p class="mb-1"><%= val.product_size %></p>
+
+                    <p class="mb-0 fw-bold text-success">
+                        ₹<%= val.product_price %>
+                    </p>
+
+                    <small class="text-danger text-decoration-line-through">
+                        ₹<%= val.product_duplicate_price %>
+                    </small>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+
+    <!-- Images -->
+    <div class="row bg-white p-3 rounded shadow-sm mb-3 text-center">
+        <h5 class="fw-bold mb-3">Product Images</h5>
+
+        <div class="col-md-3 mb-3">
+            <b>Image-1</b><br>
+            <img src="/upload/<%= product_info.product_image1 %>" class="img-fluid rounded border" height="150">
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <b>Image-2</b><br>
+            <img src="/upload/<%= product_info.product_image2 %>" class="img-fluid rounded border" height="150">
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <b>Image-3</b><br>
+            <img src="/upload/<%= product_info.product_image3 %>" class="img-fluid rounded border" height="150">
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <b>Image-4</b><br>
+            <img src="/upload/<%= product_info.product_image4 %>" class="img-fluid rounded border" height="150">
+        </div>
+    </div>
+
+    <!-- Description -->
+    <div class="row bg-white p-3 rounded shadow-sm mb-3">
+        <div class="col-md-12">
+            <b>Product Details</b>
+            <textarea class="form-control mt-2" rows="4" readonly>
+<%= product_info.product_details %>
+            </textarea>
+        </div>
+    </div>
+
+</div>
+
+<%- include("Footer.ejs") %>

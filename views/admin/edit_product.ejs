@@ -1,0 +1,184 @@
+<%- include("Navbar.ejs") %>
+
+    <form action="/admin/update_product" method="post" enctype="multipart/form-data">
+
+        <div class="container">
+
+            <!-- Title -->
+            <div class="row">
+                <div class="col-md-12">
+                    <h1 class="fw-bold">Update Product</h1>
+                    <input type="hidden" name="product_id" value="<%= edit_product.product_id %>">
+                </div>
+            </div>
+
+            <div class="row">
+
+                <!-- LEFT SIDE -->
+                <div class="col-md-8">
+                    <div class="row bg-white p-3 mt-3 rounded">
+
+                        <!-- Category -->
+                        <div class="col-md-4 fw-bold">
+                            Category <b class="text-danger">*</b>
+                            <select class="form-control" name="category_id">
+                                <option value="">-- Select Category --</option>
+
+                                <% category.forEach(function(val,i){ %>
+                                    <option value="<%= val.category_id %>" <%=edit_product.category_id==val.category_id
+                                        ? 'selected' : '' %>>
+
+                                        <%= val.category_name %>
+                                    </option>
+                                    <% }) %>
+
+                            </select>
+                        </div>
+
+                        <!-- Product Name -->
+                        <div class="col-md-4 fw-bold">
+                            Name <b class="text-danger">*</b>
+                            <input class="form-control" type="text" name="product_name"
+                                value="<%=edit_product.product_name%>">
+                        </div>
+
+                        <!-- Color -->
+                        <div class="col-md-4 fw-bold">
+                            Color <b class="text-danger">*</b>
+                            <input class="form-control" type="text" name="product_color"
+                                value="<%-edit_product.product_color%>">
+                        </div>
+
+                        <!-- Product Label -->
+                        <div class="col-md-4 fw-bold mt-2">
+                            Product Label <b class="text-danger">*</b>
+                            <select class="form-control" name="product_tag">
+                                <option value="Featured" <%=edit_product.product_tag=='Featured' ? 'selected' : '' %>
+                                    >Featured</option>
+
+                                <option value="Best Selling" <%=edit_product.product_tag=='Best Selling' ? 'selected'
+                                    : '' %>>Best Selling</option>
+
+                                <option value="Flash Sales" <%=edit_product.product_tag=='Flash Sales' ? 'selected' : ''
+                                    %>>Flash Sales</option>
+                            </select>
+                        </div>
+
+                        <!-- Company -->
+                        <div class="col-md-4 fw-bold mt-2">
+                            Product Company <b class="text-danger">*</b>
+                            <input class="form-control" type="text" name="product_company"
+                                value="<%-edit_product.product_company%>">
+                        </div>
+
+                        <!-- Image1 -->
+                        <div class="col-md-2 mt-2">
+                            <img style="width: 100px;height: 100px;" src="/upload/<%-edit_product.product_image1%>">
+                        </div>
+                        <div class="col-md-4 mt-2 fw-bold">
+                            Upload Image 1
+                            <input class="form-control" type="file" name="upload_image1">
+                        </div>
+
+                        <!-- Image2 -->
+                        <div class="col-md-2 mt-2">
+                            <img style="width: 100px;height: 100px;" src="/upload/<%-edit_product.product_image2%>">
+                        </div>
+                        <div class="col-md-4 mt-2 fw-bold">
+                            Upload Image 2
+                            <input class="form-control" type="file" name="upload_image2">
+                        </div>
+
+                        <!-- Image3 -->
+                        <div class="col-md-2 mt-2">
+                            <img style="width: 100px;height: 100px;" src="/upload/<%-edit_product.product_image3%>">
+                        </div>
+                        <div class="col-md-4 mt-2 fw-bold">
+                            Upload Image 3
+                            <input class="form-control" type="file" name="upload_image3">
+                        </div>
+
+                        <!-- Image4 -->
+                        <div class="col-md-2 mt-2">
+                            <img style="width: 100px;height: 100px;" src="/upload/<%-edit_product.product_image4%>">
+                        </div>
+                        <div class="col-md-4 mt-2 fw-bold">
+                            Upload Image 4
+                            <input class="form-control" type="file" name="upload_image4">
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE (PRICE TABLE SAME ROW) -->
+                <div class="col-md-4">
+                 <div class="bg-white p-3 mt-3 rounded">
+    <h3 class="fw-bold">Add Price</h3>
+
+    <% var size=['S','M','L','XL','XXL']; %>
+
+    <table class="table table-bordered text-center">
+        <tr>
+            <th>Size</th>
+            <th>Price</th>
+            <th>Duplicate Price</th>
+        </tr>
+
+        <% size.forEach(function(item, i){ %>
+
+            <% 
+                var price_val = '';
+                var duplicate_price_val = '';
+
+                price.forEach(function(p){
+                    if(p.size == item){
+                        price_val = p.product_price;
+                        duplicate_price_val = p.product_duplicate_price;
+                    }
+                });
+            %>
+
+            <tr>
+                <td class="fw-bold">
+                    <%= item %>
+                </td>
+
+                <td>
+                    <input type="hidden" name="size[]" value="<%= item %>">
+                    <input class="form-control" type="text" name="product_price[]" value="<%= price_val %>">
+                </td>
+
+                <td>
+                    <input class="form-control" type="text" name="product_duplicate_price[]" value="<%= duplicate_price_val %>">
+                </td>
+            </tr>
+
+        <% }) %>
+    </table>
+</div>
+                </div>
+
+            </div>
+
+            <!-- Product Details FULL WIDTH -->
+            <div class="row">
+                <div class="col-md-12 mt-3 fw-bold">
+                    Product Details <b class="text-danger">*</b>
+                    <textarea class="form-control" name="product_details" rows="3">
+<%=edit_product.product_details%>
+            </textarea>
+                </div>
+            </div>
+
+            <!-- Button -->
+            <div class="row">
+                <div class="col-md-12 text-center mt-3">
+                    <button class="btn btn-primary">Save Product</button>
+                </div>
+            </div>
+
+        </div>
+
+    </form>
+
+    <%- include("Footer.ejs") %>

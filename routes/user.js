@@ -20,8 +20,26 @@ route.get("/about",async function(req,res){
 
 route.get("/shop",async function(req,res){
      var about_company = await exe(`SELECT * FROM about_company`);
+  
+    var sql = `SELECT *,
+(SELECT MIN(product_price) 
+ FROM product_pricing 
+ WHERE products.product_id = product_pricing.product_id)
+  AS price,
 
-    var obj = {"about_company":about_company[0]}
+(SELECT MAX(product_duplicate_price) 
+ FROM product_pricing 
+ WHERE products.product_id = product_pricing.product_id) 
+ 
+ AS product_duplicate_price
+FROM products`
+
+var product = await exe(sql);
+
+  var obj = {"about_company":about_company[0],
+    "product":product
+  }
+
 res.render("user/shop.ejs",obj);
 });
 
@@ -40,4 +58,21 @@ route.get("/contact",async function(req,res){
     var obj = {"about_company":about_company[0]}
     res.render("user/contact.ejs",obj);
 })
+
+route.get("/view_product/:id",async function(req,res){
+    var id = req.params.id;
+     var about_company = await exe(`SELECT * FROM about_company`);
+
+    var sql = `SELECT * FROM products WHERE product_id ='${id}'`;
+var sql1 =`SELECT * FROM product_pricing WHERE product_id='${id}'`;
+
+var price = await exe(sql1);
+var product_info = await exe(sql);
+
+var obj={"about_company":about_company[0],
+    "product_info":product_info[0],
+    "price":price
+}
+res.render("user/product_info.ejs",obj);
+});
 module.exports = route;
